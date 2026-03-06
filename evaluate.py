@@ -8,16 +8,14 @@ def count_active_units(model, dataloader, device, threshold=0.01):
         for x, _ in dataloader:
             x = x.to(device)
             mu, _ = model.encoder(x) # We only care about the means
-            #all_mus.append(mu.cpu())
-            all_mus.append(mu.to(device))
+            all_mus.append(mu.cpu())
 
-    # Stack all means into one giant tensor [N, latent_dim]
+    # Stack all means into one tensor [N, latent_dim] on CPU
     all_mus = torch.cat(all_mus, dim=0)
 
-    # Calculate variance for each dimension across the dataset
+    # Calculate variance across the dataset for each latent dimension
     variances = torch.var(all_mus, dim=0)
 
-    # Active units are those where the variance is above our threshold
     active_units = (variances > threshold).sum().item()
 
     return active_units, variances
