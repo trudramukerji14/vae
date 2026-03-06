@@ -1,5 +1,6 @@
 import torch
-import tqdm
+from tqdm import tqdm
+from model import VAE, Encoder, Decoder, ModernEncoder, ModernDecoder
 
 def train_vae_experiment(latent_dim, train_dataloader, val_dataloader, device,
                         epochs=20, lr=1e-3, seed=42, use_modern=False, use_annealing=False):
