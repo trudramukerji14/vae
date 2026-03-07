@@ -54,9 +54,10 @@ Thumbs.db
 
 # Model checkpoints / large files
 *.pt
-*.pth
 *.ckpt
 *.h5
+results/models/*.pth
+!pretrained/*.pth
 
 # Experiment results
 results/data/*.pkl
