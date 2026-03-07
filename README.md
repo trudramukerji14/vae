@@ -40,20 +40,31 @@ python generate.py --weights_path pretrained/mnist2_d20_legacy_anneal.pth --num_
 
 ## Setup
 
+### With uv (recommended)
+
+```bash
+uv sync
+```
+
+Then either prefix commands with `uv run`:
+
+```bash
+uv run python generate.py
+```
+
+Or activate the venv and run directly:
+
+```bash
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+python generate.py
+```
+
 ### With conda
 
 ```bash
 conda create -n vae python=3.11
 conda activate vae
 pip install -r requirements.txt
-```
-
-### With uv
-
-```bash
-uv venv
-source .venv/bin/activate   # Windows: .venv\Scripts\activate
-uv pip install -r requirements.txt
 ```
 
 ---
@@ -63,7 +74,8 @@ uv pip install -r requirements.txt
 To reproduce all training runs:
 
 ```bash
-python run_experiments.py
+uv run python run_experiments.py
+# or: python run_experiments.py
 ```
 
 This trains 6 configurations (varying dataset, latent dim, and annealing) and saves:
