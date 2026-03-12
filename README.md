@@ -8,6 +8,8 @@ Two encoder/decoder architectures are compared:
 
 Experiments are run on two dataset splits: digits 0–1 (MNIST-2) and all 10 digits (MNIST-10).
 
+![Sample progression across training](assets/sample_progression.png)
+
 ---
 
 ## Quickstart
