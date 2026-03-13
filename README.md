@@ -12,6 +12,18 @@ Experiments are run on two dataset splits: digits 0–1 (MNIST-2) and all 10 dig
 
 ---
 
+## Results
+
+**Sample quality.** On MNIST-2, even a 1-dimensional latent space produces recognisable digits by the final epoch — the task is simple enough that $d=1$ captures the main axis of variation. On MNIST-10, a small latent space ($d=5$) visibly limits expressivity: samples are blurrier and class diversity is lower. With $d=20$ and annealing, the model converges to sharper, more class-diverse samples.
+
+**KL annealing effect.** With fixed $\beta=1$, the KL term competes with reconstruction from epoch 0. Annealing lets the model learn a good reconstruction first, then gradually use the latent space — resulting in a higher final KL divergence and lower reconstruction error. The benefit is especially clear on MNIST-10 where the richer data distribution requires a more expressive latent code.
+
+**Active dimensions.** KL annealing consistently preserves more active latent dimensions. Without annealing, the strong early KL penalty causes the encoder to abandon dimensions it hasn't yet found useful, and they never recover. On MNIST-10 with $d=20$, annealing nearly doubles the number of active dimensions compared to fixed $\beta=1$ training.
+
+Full plots and analysis are in [notebooks/VAE_MNIST_Analysis.ipynb](notebooks/VAE_MNIST_Analysis.ipynb).
+
+---
+
 ## Quickstart
 
 Generate images from a pretrained model (no training required):
